@@ -121,4 +121,3 @@ $("peopleSearch").addEventListener("input", e => renderPeople(e.target.value));
 $("menuToggle").addEventListener("click", () => $("nav").classList.toggle("open"));
 document.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () => $("nav").classList.remove("open")));
 renderAwards();
-initAuth();
