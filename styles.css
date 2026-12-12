@@ -14,3 +14,16 @@
 .vote-total{font-size:9px;color:var(--muted);letter-spacing:.08em}
 .toast.show{opacity:1}
 @media(max-width:700px){.auth-area{margin-left:auto;margin-right:8px;gap:5px}.auth-area #authStatus{display:none}.nav-cta{font-size:8px;padding:8px}.vote-controls{margin-top:16px}}
+
+
+/* GLAY 2026 completed awards */
+.closed-pill{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid var(--lime);color:var(--lime);font:800 9px Manrope,sans-serif;letter-spacing:.13em}
+.winner-card{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(145deg,#171d14,#10130f);border-color:rgba(197,255,66,.25)}
+.winner-card-featured{grid-column:1/-1;min-height:290px;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 20%,rgba(197,255,66,.18),transparent 58%),linear-gradient(120deg,#1b2415,#10130f 60%,#1b2415);border-color:var(--lime);box-shadow:inset 0 0 55px rgba(197,255,66,.06),0 0 35px rgba(197,255,66,.07)}
+.winner-card .award-number{color:var(--lime)}
+.winner-place{margin-top:24px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.2em}
+.winner-card .award-name{max-width:100%;margin-top:10px;font:600 clamp(18px,2.4vw,27px) var(--display);letter-spacing:-.06em}
+.winner-name{margin-top:14px;color:var(--lime);font:700 clamp(20px,2.8vw,32px) var(--display);letter-spacing:-.05em}
+.winner-card-featured .winner-name{font-size:clamp(34px,5vw,58px);text-shadow:0 0 25px rgba(197,255,66,.28)}
+.winner-card .award-arrow{color:var(--lime);opacity:.7}
+@media(max-width:650px){.winner-card{min-height:190px}.winner-card-featured{min-height:245px}.closed-pill{font-size:8px;padding:8px 9px}}
