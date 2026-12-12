@@ -23,14 +23,21 @@ function renderPeople(query = "") {
   }).join("") : '<div class="empty-state">Никого не нашли. Попробуй другой запрос.</div>';
 }
 function renderAwards() {
-  awardsGrid.innerHTML = nominations.map((name, i) => {
-    const selected = myVotes.get(name) || "";
-    const total = totals.get(name) || 0;
-    const options = participants.map(p => '<option value="' + p[0] + '"' + (selected === p[0] ? " selected" : "") + '>' + p[0] + '</option>').join("");
-    return '<article class="award-card vote-card"><div class="award-number">CATEGORY / ' + String(i+1).padStart(2,"0") + '</div><div class="award-name">' + name + '</div><span class="award-arrow">✳</span><div class="vote-controls"><label class="vote-label" for="vote-' + i + '">ТВОЙ ВЫБОР</label><select id="vote-' + i + '" class="vote-select"><option value="">Выбери участника</option>' + options + '</select><button class="vote-submit" data-vote="' + i + '">' + (selected ? "Изменить голос" : "Проголосовать") + '</button>' + (selected ? '<button class="vote-remove" data-remove="' + i + '">Отменить голос</button>' : '') + '</div></article>';
+  const winners = [
+    { title: "GLAY года", name: "Stintik", featured: true },
+    { title: "Маинкрафтер года", name: "MrSkrenh" },
+    { title: "Фоновик года", name: "Danfnaf12" },
+    { title: "Спидранер Minecraft", name: "kW1sst" }
+  ];
+  awardsGrid.innerHTML = winners.map((winner, i) => {
+    const featured = winner.featured ? " winner-card-featured" : "";
+    const place = winner.featured ? "ГЛАВНАЯ НАГРАДА" : "ПОБЕДИТЕЛЬ";
+    return '<article class="award-card winner-card' + featured + '"><div class="award-number">' +
+      (winner.featured ? '✦ GLAY AWARDS / 2026' : 'WINNER / 2026') +
+      '</div><div class="winner-place">' + place + '</div><div class="award-name">' +
+      winner.title + '</div><div class="winner-name">' + winner.name +
+      '</div><span class="award-arrow">✦</span></article>';
   }).join("");
-  awardsGrid.querySelectorAll("[data-vote]").forEach(btn => btn.addEventListener("click", () => castVote(Number(btn.dataset.vote))));
-  awardsGrid.querySelectorAll("[data-remove]").forEach(btn => btn.addEventListener("click", () => removeVote(Number(btn.dataset.remove))));
 }
 async function refreshVotes() {
   if (!supabaseClient) return;
